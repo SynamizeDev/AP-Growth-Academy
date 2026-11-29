@@ -11,13 +11,16 @@ import {
   Megaphone,
   MessageCircle,
   Sparkles,
+  UserPlus,
   Users,
 } from 'lucide-react'
 import ComingSoon from './components/ComingSoon.jsx'
 import AppShell from './components/layout/AppShell.jsx'
 import CourseCarousel from './components/CourseCarousel.jsx'
 import HeroBanner from './components/HeroBanner.jsx'
+import YouTubeCarousel from './components/YouTubeCarousel.jsx'
 import AnnouncementsPage from './components/AnnouncementsPage.jsx'
+import ReferPage from './components/ReferPage.jsx'
 import Footer from './components/layout/Footer.jsx'
 
 const navigation = [
@@ -33,6 +36,7 @@ const navigation = [
   {
     label: 'GROW',
     items: [
+      { label: 'Refer & Grow', icon: UserPlus, href: '/refer', badge: 'SOON', badgeTone: 'blue' },
       { label: 'Learning Paths', icon: GraduationCap, href: '#paths', badge: 'NEW' },
       { label: 'Certifications', icon: Award, href: '#certifications' },
       { label: 'Career Toolkit', icon: BriefcaseBusiness, href: '#career' },
@@ -56,8 +60,12 @@ const navigation = [
 function App() {
   const getInitialRoute = () => {
     if (typeof window === 'undefined') return '#dashboard'
-    if (window.location.pathname === '/announcements' || window.location.pathname === '/announcements/') {
+    const path = window.location.pathname
+    if (path === '/announcements' || path === '/announcements/') {
       return '/announcements'
+    }
+    if (path === '/refer' || path === '/refer/' || path === '/refer-and-grow' || path === '/refer-and-grow/') {
+      return '/refer'
     }
     return window.location.hash || '#dashboard'
   }
@@ -66,8 +74,11 @@ function App() {
 
   useEffect(() => {
     const handleLocationChange = () => {
-      if (window.location.pathname === '/announcements' || window.location.pathname === '/announcements/') {
+      const path = window.location.pathname
+      if (path === '/announcements' || path === '/announcements/') {
         setCurrentRoute('/announcements')
+      } else if (path === '/refer' || path === '/refer/' || path === '/refer-and-grow' || path === '/refer-and-grow/') {
+        setCurrentRoute('/refer')
       } else {
         setCurrentRoute(window.location.hash || '#dashboard')
       }
@@ -87,19 +98,23 @@ function App() {
       setCurrentRoute(target)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } else {
-      if (window.location.pathname !== '/') {
-        window.history.pushState(null, '', `/${target}`)
-      } else {
-        window.location.hash = target
-      }
+      const newUrl = window.location.pathname !== '/' ? `/${target}` : target
+      window.history.pushState(null, '', newUrl)
       setCurrentRoute(target)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }
 
   const isAnnouncements = currentRoute === '/announcements' || currentRoute === '#announcements'
+  const isRefer =
+    currentRoute === '/refer' ||
+    currentRoute === '#refer' ||
+    currentRoute === '/refer-and-grow' ||
+    currentRoute === '#refer-and-grow'
+
   const isHome =
     !isAnnouncements &&
+    !isRefer &&
     (currentRoute === '#dashboard' ||
       currentRoute === '' ||
       currentRoute === '#' ||
@@ -112,9 +127,11 @@ function App() {
       const isActive =
         item.href === '/announcements'
           ? isAnnouncements
+          : item.href === '/refer' || item.href === '#refer'
+          ? isRefer
           : item.href === '#dashboard'
           ? isHome
-          : !isAnnouncements && item.href === currentRoute
+          : !isAnnouncements && !isRefer && item.href === currentRoute
 
       return {
         ...item,
@@ -138,9 +155,12 @@ function App() {
         <>
           <HeroBanner />
           <CourseCarousel />
+          <YouTubeCarousel />
         </>
       ) : isAnnouncements ? (
         <AnnouncementsPage onNavigate={handleNavigate} />
+      ) : isRefer ? (
+        <ReferPage />
       ) : (
         <ComingSoon title={navigation.flatMap((g) => g.items).find((i) => i.href === currentRoute)?.label || 'Coming Soon'} />
       )}
@@ -150,3 +170,4 @@ function App() {
 }
 
 export default App
+

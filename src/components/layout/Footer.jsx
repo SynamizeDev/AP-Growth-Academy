@@ -35,6 +35,7 @@ function TelegramIcon(props) {
   )
 }
 
+// eslint-disable-next-line no-unused-vars
 function DiscordIcon(props) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" {...props}>

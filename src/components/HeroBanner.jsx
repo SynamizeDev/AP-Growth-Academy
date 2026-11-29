@@ -1,11 +1,12 @@
-import mascot from '../../ap-mascot.png'
-import elementDollar from '../../element-dollar.png'
-import elementGrowth from '../../element-growth.png'
-import elementKnot from '../../element-knot.png'
-import elementRupees from '../../element-rupees.png'
-import elementSales from '../../element-sales.png'
-import elementTrade from '../../element-trade.png'
-import { ArrowRight } from 'lucide-react'
+import {
+  ArrowRight,
+  TrendingUp,
+  Target,
+  Building2,
+  Brain,
+  CheckCircle2,
+  Sparkles,
+} from 'lucide-react'
 
 function InstagramIcon() {
   return (
@@ -41,24 +42,19 @@ function TelegramIcon() {
   )
 }
 
-function SparkleStar({ className, color = '#54b8ff' }) {
-  return (
-    <svg className={`hero-sparkle ${className || ''}`} viewBox="0 0 24 24" fill={color} aria-hidden="true">
-      <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
-    </svg>
-  )
-}
-
 export default function HeroBanner() {
   return (
     <section className="hero-banner" aria-label="AP Growth Academy Hero">
       <div className="hero-banner__card">
-        {/* Visual Background Glows & Ambience */}
+        {/* Subtle Ambient Glow */}
         <div className="hero-banner__ambient-glow" aria-hidden="true" />
-        <div className="hero-banner__mesh-grid" aria-hidden="true" />
 
-        {/* Left Side: Content & Actions */}
+        {/* Left Side: Headline, Description & Actions */}
         <div className="hero-banner__content">
+          <div className="hero-banner__badge">
+            <span className="hero-banner__badge-dot" />
+            <span className="hero-banner__badge-text">PRACTICAL MENTORSHIP</span>
+          </div>
 
           <h1 className="hero-banner__headline">
             <span className="hero-banner__headline-top">BUILD SKILLS.</span>
@@ -95,57 +91,73 @@ export default function HeroBanner() {
           </div>
         </div>
 
-        {/* Right Side: Mascot Half-Body + Custom 3D Floating Elements */}
-        <div className="hero-banner__visual" aria-hidden="true">
-          {/* Spotlight behind mascot */}
-          <div className="hero-banner__spotlight" />
+        {/* Right Side: Clean Academy Curriculum Showcase (No AI imagery) */}
+        <div className="hero-banner__showcase">
+          <div className="hero-curriculum-card">
+            <div className="hero-curriculum-card__header">
+              <div className="hero-curriculum-card__title-wrap">
+                <span className="hero-curriculum-card__tag">CORE CURRICULUM</span>
+                <h2 className="hero-curriculum-card__title">4 Practical Tracks</h2>
+              </div>
+              <span className="hero-curriculum-card__count">Action-Driven</span>
+            </div>
 
-          {/* 3D Floating Assets */}
-          {/* 1. Golden Growth Momentum Arrow */}
-          <div className="hero-element hero-element--growth" title="Growth Momentum">
-            <img src={elementGrowth} alt="" width="1024" height="1024" loading="eager" />
-          </div>
+            <div className="hero-curriculum-card__list">
+              <a href="#financial-markets" className="hero-track-item">
+                <div className="hero-track-item__icon hero-track-item__icon--markets">
+                  <TrendingUp aria-hidden="true" />
+                </div>
+                <div className="hero-track-item__content">
+                  <span className="hero-track-item__name">Financial Markets</span>
+                  <span className="hero-track-item__desc">Price action, market structure & risk</span>
+                </div>
+                <span className="hero-track-item__badge">Trading</span>
+              </a>
 
-          {/* 2. Candlestick Trading Chart with Azure Wave */}
-          <div className="hero-element hero-element--trade" title="Financial Markets">
-            <img src={elementTrade} alt="" width="1024" height="1024" loading="eager" />
-          </div>
+              <a href="#sales-mastery" className="hero-track-item">
+                <div className="hero-track-item__icon hero-track-item__icon--sales">
+                  <Target aria-hidden="true" />
+                </div>
+                <div className="hero-track-item__content">
+                  <span className="hero-track-item__name">Sales Mastery</span>
+                  <span className="hero-track-item__desc">High-ticket closing & client acquisition</span>
+                </div>
+                <span className="hero-track-item__badge">Sales</span>
+              </a>
 
-          {/* 3. Gold & Liquid Crystal Dollar */}
-          <div className="hero-element hero-element--dollar" title="Wealth & Dollar">
-            <img src={elementDollar} alt="" width="1024" height="1024" loading="eager" />
-          </div>
+              <a href="#business-building" className="hero-track-item">
+                <div className="hero-track-item__icon hero-track-item__icon--business">
+                  <Building2 aria-hidden="true" />
+                </div>
+                <div className="hero-track-item__content">
+                  <span className="hero-track-item__name">Business Building</span>
+                  <span className="hero-track-item__desc">Execution systems & scalable revenue</span>
+                </div>
+                <span className="hero-track-item__badge">Business</span>
+              </a>
 
-          {/* 4. Gold & Liquid Crystal Rupee */}
-          <div className="hero-element hero-element--rupees" title="Wealth & Rupee">
-            <img src={elementRupees} alt="" width="1024" height="1024" loading="eager" />
-          </div>
+              <a href="#mindset-mastery" className="hero-track-item">
+                <div className="hero-track-item__icon hero-track-item__icon--mindset">
+                  <Brain aria-hidden="true" />
+                </div>
+                <div className="hero-track-item__content">
+                  <span className="hero-track-item__name">Mindset Mastery</span>
+                  <span className="hero-track-item__desc">Discipline, clarity & high performance</span>
+                </div>
+                <span className="hero-track-item__badge">Mindset</span>
+              </a>
+            </div>
 
-          {/* 5. Gold & Glass Interlocking Sales Rings */}
-          <div className="hero-element hero-element--sales" title="Sales Mastery">
-            <img src={elementSales} alt="" width="1024" height="1024" loading="eager" />
-          </div>
-
-          {/* 6. Dynamic Fluid Golden Knot Ribbon */}
-          <div className="hero-element hero-element--knot" title="Mindset & Mastery">
-            <img src={elementKnot} alt="" width="1024" height="1024" loading="eager" />
-          </div>
-
-          {/* Ambient Sparkles */}
-          <SparkleStar className="hero-star--1" color="#54b8ff" />
-          <SparkleStar className="hero-star--2" color="#ffd166" />
-          <SparkleStar className="hero-star--3" color="#38bdf8" />
-
-          {/* Mascot Half-Body Frame */}
-          <div className="hero-banner__mascot-frame">
-            <img
-              src={mascot}
-              alt="Abhishek Pandey"
-              className="hero-banner__mascot-img"
-              width="941"
-              height="1672"
-              loading="eager"
-            />
+            <div className="hero-curriculum-card__footer">
+              <div className="hero-curriculum-card__stat">
+                <CheckCircle2 className="hero-curriculum-card__stat-icon" aria-hidden="true" />
+                <span>Real-World Frameworks</span>
+              </div>
+              <div className="hero-curriculum-card__stat">
+                <Sparkles className="hero-curriculum-card__stat-icon" aria-hidden="true" />
+                <span>Zero Fluff Mentorship</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
