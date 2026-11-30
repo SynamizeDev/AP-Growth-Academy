@@ -310,7 +310,19 @@ button {
 }
 
 .app-header__menu {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
   display: inline-flex;
+}
+
+.app-header__inner {
+  margin-left: 4.5rem;
+  margin-right: 1.5rem;
+  max-width: 100%;
+  transition: margin-left 240ms ease, margin-right 240ms ease, max-width 240ms ease;
 }
 
 .app-main {
@@ -542,6 +554,12 @@ button {
 .sidebar-collapsed .app-main {
   margin-left: max(3.75rem, calc(50vw - 590px));
   margin-right: max(1rem, calc(50vw - 590px));
+  max-width: 1180px;
+}
+
+.sidebar-collapsed .app-header__inner {
+  margin-left: max(4.5rem, calc(50vw - 590px));
+  margin-right: max(1.5rem, calc(50vw - 590px));
   max-width: 1180px;
 }
 
@@ -1775,6 +1793,12 @@ button {
 }
 
 @media (max-width: 56.25rem) {
+  .app-header__inner {
+    margin-left: 3.5rem;
+    margin-right: 0.5rem;
+    max-width: 100%;
+  }
+
   .app-header__menu {
     display: inline-flex;
   }

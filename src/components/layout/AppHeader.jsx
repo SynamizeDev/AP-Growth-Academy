@@ -5,18 +5,19 @@ import Button from '../ui/Button.jsx'
 export default function AppHeader({ onToggleSidebar }) {
   return (
     <header className="app-header fixed inset-x-0 top-0 z-50 h-16 border-b border-clutch-border bg-clutch-surface/95 backdrop-blur-xl">
-      <div className="app-header__inner flex h-full w-full items-center justify-between gap-2 px-3 sm:gap-4 sm:px-4">
-        <div className="app-header__left flex items-center gap-2 min-w-0">
-          <Button
-            variant="outline-muted"
-            size="square"
-            iconOnly
-            className="app-header__menu shrink-0"
-            onClick={onToggleSidebar}
-            aria-label="Toggle navigation"
-          >
-            <Menu aria-hidden="true" />
-          </Button>
+      <Button
+        variant="outline-muted"
+        size="square"
+        iconOnly
+        className="app-header__menu"
+        onClick={onToggleSidebar}
+        aria-label="Toggle navigation"
+      >
+        <Menu aria-hidden="true" />
+      </Button>
+
+      <div className="app-header__inner flex h-full items-center justify-between gap-2 sm:gap-4">
+        <div className="app-header__left flex items-center min-w-0">
           <Brand />
         </div>
 
