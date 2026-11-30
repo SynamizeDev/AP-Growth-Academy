@@ -538,8 +538,15 @@ button {
 }
 
 .sidebar-collapsed .app-main {
-  margin: 0 auto 0 3.75rem;
-  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: 3.75rem;
+  max-width: calc(1180px + 3.75rem);
+}
+
+.sidebar-collapsed .app-header__inner {
+  margin: 0 auto;
+  padding-left: 3.75rem;
+  max-width: calc(1180px + 3.75rem);
 }
 
 .sidebar-collapsed .app-sidebar .app-sidebar__nav {
