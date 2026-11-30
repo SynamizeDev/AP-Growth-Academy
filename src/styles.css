@@ -549,6 +549,11 @@ button {
   max-width: calc(1180px + 3.75rem);
 }
 
+.sidebar-collapsed .app-header__menu {
+  position: absolute;
+  left: 0.75rem;
+}
+
 .sidebar-collapsed .app-sidebar .app-sidebar__nav {
   padding: 0.25rem 0.4rem 2.5rem;
 }
