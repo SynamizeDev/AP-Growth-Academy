@@ -556,16 +556,16 @@ button {
 }
 
 .sidebar-collapsed .app-main {
-  margin-left: max(3.75rem, calc(50vw - 590px));
-  margin-right: max(1rem, calc(50vw - 590px));
-  max-width: 1180px;
+  margin-left: max(3.75rem, calc(50vw - 640px));
+  margin-right: max(1rem, calc(50vw - 640px));
+  max-width: 1280px;
   padding-left: 59px;
 }
 
 .sidebar-collapsed .app-header__inner {
-  margin-left: max(4.5rem, calc(50vw - 590px));
-  margin-right: max(1.5rem, calc(50vw - 590px));
-  max-width: 1180px;
+  margin-left: max(4.5rem, calc(50vw - 640px));
+  margin-right: max(1.5rem, calc(50vw - 640px));
+  max-width: 1280px;
 }
 
 .sidebar-collapsed .app-sidebar .app-sidebar__nav {
