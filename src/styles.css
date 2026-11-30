@@ -570,6 +570,7 @@ button {
 
 .sidebar-collapsed .app-sidebar .app-sidebar__nav {
   padding: 0.25rem 0.4rem 2.5rem;
+  overflow: visible;
 }
 
 .sidebar-collapsed .app-sidebar .app-sidebar__group h2 {
@@ -578,18 +579,59 @@ button {
 
 .sidebar-collapsed .app-sidebar .app-sidebar__group {
   margin-top: 0.5rem;
+  overflow: visible;
 }
 
 .sidebar-collapsed .app-sidebar .app-sidebar__group a {
   justify-content: center;
   padding: 0.65rem;
   min-height: 2.75rem;
+  overflow: visible;
 }
 
 .sidebar-collapsed .app-sidebar .app-sidebar__item-icon {
   margin-right: 0;
   width: 1.25rem;
   height: 1.25rem;
+}
+
+/* Collapsed sidebar hover tooltip */
+.app-sidebar__tooltip {
+  position: absolute;
+  left: calc(100% + 0.65rem);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  padding: 0.35rem 0.65rem;
+  background: var(--color-sidebar-input);
+  color: #ffffff;
+  border: 1px solid var(--color-sidebar-border);
+  border-radius: 0.375rem;
+  font-size: 0.775rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+  transition: opacity 140ms ease, transform 140ms ease, visibility 140ms;
+  z-index: 100;
+}
+
+.app-sidebar__tooltip::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 4px;
+  border-style: solid;
+  border-color: transparent var(--color-sidebar-border) transparent transparent;
+}
+
+.sidebar-collapsed .app-sidebar a:hover .app-sidebar__tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
 }
 
 /* Hero banner — Clutch-style high-impact card */
@@ -1222,7 +1264,7 @@ button {
 
 .yt-video-card:hover,
 .yt-video-card:focus-visible {
-  transform: translateY(-4px);
+  /* transform: translateY(-4px); */
   border-color: var(--color-purple);
   box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.6), 0 0 20px rgba(188, 47, 255, 0.2);
 }

@@ -51,19 +51,19 @@ export default function HeroBanner() {
 
         {/* Left Side: Headline, Description & Actions */}
         <div className="hero-banner__content">
-          <div className="hero-banner__badge">
+          {/* <div className="hero-banner__badge">
             <span className="hero-banner__badge-dot" />
             <span className="hero-banner__badge-text">PRACTICAL MENTORSHIP</span>
-          </div>
+          </div> */}
 
           <h1 className="hero-banner__headline">
             <span className="hero-banner__headline-top">BUILD SKILLS.</span>
             <span className="hero-banner__headline-accent">BUILD YOUR FUTURE.</span>
           </h1>
 
-          <p className="hero-banner__tagline">
+          {/* <p className="hero-banner__tagline">
             Practical lessons in sales, mindset, business, and financial markets. Put what you learn into action.
-          </p>
+          </p> */}
 
           <div className="hero-banner__cta-wrapper">
             <a href="#courses" className="hero-banner__cta-btn">

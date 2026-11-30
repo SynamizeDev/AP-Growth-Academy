@@ -24,7 +24,6 @@ export default function Sidebar({ groups = [], open = false, collapsed = false, 
                     href={item.href || '#'}
                     className={item.active ? 'is-active' : ''}
                     key={item.label}
-                    title={collapsed ? item.label : undefined}
                     onClick={(e) => {
                       if (item.onClick) item.onClick(e)
                       if (onClose) onClose()
@@ -34,6 +33,7 @@ export default function Sidebar({ groups = [], open = false, collapsed = false, 
                     {!collapsed && <span>{item.label}</span>}
                     {!collapsed && item.badge && <Badge tone={item.badgeTone || 'blue'}>{item.badge}</Badge>}
                     {!collapsed && item.expandable && <span className="app-sidebar__chevron"><ChevronDown /></span>}
+                    {collapsed && <span className="app-sidebar__tooltip">{item.label}</span>}
                   </a>
                 )
               })}
