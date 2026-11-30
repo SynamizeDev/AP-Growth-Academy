@@ -312,10 +312,13 @@ button {
 .app-header__menu {
   position: absolute;
   left: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 0.625rem;
   z-index: 60;
   display: inline-flex;
+}
+
+.app-header__menu:active {
+  transform: scale(0.96);
 }
 
 .app-header__inner {
