@@ -216,7 +216,7 @@ export default function YouTubeCarousel() {
 
               <div className="yt-video-card__footer">
                 <span className="yt-video-card__cta">
-                  <Play className="w-3.5 h-3.5 fill-current text-[#00a4fa]" aria-hidden="true" />
+                  <Play className="w-3.5 h-3.5 fill-current text-[#bc2fff]" aria-hidden="true" />
                   <span>Watch Free</span>
                 </span>
                 <span className="yt-video-card__channel-handle">
