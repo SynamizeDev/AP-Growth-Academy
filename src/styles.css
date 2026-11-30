@@ -117,14 +117,19 @@
   --color-clutch-dark: #0b0c0f;
   --color-clutch-surface: #0b0c0f;
   --color-clutch-raised: #1d2c3c;
-  --color-clutch-border: #283c51;
+  --color-clutch-border: #292d35;
   --color-clutch-muted: #8a90a2;
   --color-clutch-blue: #00a4fa;
+  --color-sidebar-bg: #121418;
+  --color-sidebar-border: #292d35;
+  --color-sidebar-input: #18191d;
+  --color-purple: #bc2fff;
+  --color-purple-light: #df7aff;
 }
 
 :root {
   color: #fff;
-  background: #1a1a1a;
+  background: var(--color-clutch-dark);
   font-family: 'Rubik', ui-sans-serif, system-ui, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -325,8 +330,8 @@ button {
   width: 16.5rem;
   overflow-x: hidden;
   overflow-y: auto;
-  background: #121418;
-  border-right: 1px solid #292d35;
+  background: var(--color-sidebar-bg);
+  border-right: 1px solid var(--color-sidebar-border);
   scrollbar-width: thin;
   scrollbar-color: #bc2fff transparent;
   transition: transform 240ms ease;
@@ -380,22 +385,22 @@ button {
   width: 100%;
   height: 2.75rem;
   padding: 0.5rem 0.75rem 0.5rem 2.6rem;
-  border: 1px solid transparent;
-  border-radius: 0.75rem;
+  border: 1px solid var(--color-sidebar-border);
+  border-radius: 0.875rem;
   outline: none;
   color: #fff;
-  background: #1a1a1a;
+  background: var(--color-sidebar-input);
   font-size: 0.8125rem;
   transition: border-color 180ms ease, background 180ms ease;
 }
 
 .ui-field__control input::placeholder {
-  color: #8a90a2;
+  color: var(--color-clutch-muted);
 }
 
 .ui-field__control input:focus {
-  border-color: #bc2fff;
-  background: #1a1a1a;
+  border-color: var(--color-purple);
+  background: var(--color-sidebar-input);
 }
 
 .ui-field__icon {
@@ -404,7 +409,7 @@ button {
   left: 0.85rem;
   width: 1.125rem;
   height: 1.125rem;
-  color: #bc2fff;
+  color: var(--color-clutch-muted);
   pointer-events: none;
 }
 
