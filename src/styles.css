@@ -755,10 +755,10 @@ button {
 .hero-curriculum-card {
   width: 100%;
   max-width: 430px;
-  background: rgba(18, 31, 46, 0.75);
+  background: rgba(14, 11, 20, 0.80);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid #283c51;
+  border: 1px solid var(--color-sidebar-border);
   border-radius: 1rem;
   padding: 1.15rem 1.25rem;
   box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -772,14 +772,14 @@ button {
   align-items: center;
   justify-content: space-between;
   padding-bottom: 0.65rem;
-  border-bottom: 1px solid rgba(40, 60, 81, 0.6);
+  border-bottom: 1px solid var(--color-sidebar-border);
 }
 
 .hero-curriculum-card__tag {
   display: block;
   font-size: 0.6875rem;
   font-weight: 700;
-  color: #00a4fa;
+  color: var(--color-purple);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -794,9 +794,9 @@ button {
 .hero-curriculum-card__count {
   font-size: 0.725rem;
   font-weight: 600;
-  color: #7dd3fc;
-  background: rgba(0, 164, 250, 0.14);
-  border: 1px solid rgba(0, 164, 250, 0.3);
+  color: var(--color-purple-light);
+  background: rgba(188, 47, 255, 0.12);
+  border: 1px solid rgba(188, 47, 255, 0.3);
   padding: 0.25rem 0.65rem;
   border-radius: 9999px;
   white-space: nowrap;
@@ -814,17 +814,17 @@ button {
   gap: 0.75rem;
   padding: 0.55rem 0.7rem;
   border-radius: 0.625rem;
-  background: rgba(15, 26, 38, 0.55);
-  border: 1px solid rgba(40, 60, 81, 0.45);
+  background: rgba(18, 20, 24, 0.60);
+  border: 1px solid var(--color-sidebar-border);
   text-decoration: none;
   transition: all 180ms ease;
 }
 
 .hero-track-item:hover {
-  background: #17283c;
-  border-color: #00a4fa;
+  background: var(--color-sidebar-input);
+  border-color: var(--color-purple);
   transform: translateX(3px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 14px rgba(188, 47, 255, 0.18);
 }
 
 .hero-track-item__icon {
@@ -842,9 +842,9 @@ button {
 }
 
 .hero-track-item__icon--markets {
-  background: rgba(0, 164, 250, 0.14);
-  color: #38bdf8;
-  border: 1px solid rgba(0, 164, 250, 0.3);
+  background: rgba(188, 47, 255, 0.14);
+  color: var(--color-purple-light);
+  border: 1px solid rgba(188, 47, 255, 0.3);
 }
 
 .hero-track-item__icon--sales {
@@ -883,7 +883,7 @@ button {
 
 .hero-track-item__desc {
   font-size: 0.7rem;
-  color: #8da4be;
+  color: var(--color-clutch-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -892,8 +892,8 @@ button {
 .hero-track-item__badge {
   font-size: 0.65rem;
   font-weight: 600;
-  color: #8da4be;
-  background: rgba(40, 60, 81, 0.5);
+  color: var(--color-clutch-muted);
+  background: rgba(41, 45, 53, 0.6);
   padding: 0.15rem 0.5rem;
   border-radius: 0.35rem;
   flex-shrink: 0;
@@ -902,7 +902,7 @@ button {
 
 .hero-track-item:hover .hero-track-item__badge {
   color: var(--color-purple-light);
-  background: rgba(0, 164, 250, 0.15);
+  background: rgba(188, 47, 255, 0.15);
 }
 
 .hero-curriculum-card__footer {
@@ -911,7 +911,7 @@ button {
   justify-content: space-between;
   gap: 0.5rem;
   padding-top: 0.65rem;
-  border-top: 1px solid rgba(40, 60, 81, 0.6);
+  border-top: 1px solid var(--color-sidebar-border);
 }
 
 .hero-curriculum-card__stat {
@@ -919,14 +919,14 @@ button {
   align-items: center;
   gap: 0.35rem;
   font-size: 0.7rem;
-  color: #8da4be;
+  color: var(--color-clutch-muted);
   font-weight: 500;
 }
 
 .hero-curriculum-card__stat-icon {
   width: 0.85rem;
   height: 0.85rem;
-  color: #00a4fa;
+  color: var(--color-purple);
   flex-shrink: 0;
 }
 
