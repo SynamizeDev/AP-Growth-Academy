@@ -539,6 +539,7 @@ button {
 
 .sidebar-collapsed .app-main {
   margin-left: 3.75rem;
+  max-width: 1180px;
 }
 
 .sidebar-collapsed .app-sidebar .app-sidebar__nav {
