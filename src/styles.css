@@ -538,7 +538,7 @@ button {
 }
 
 .sidebar-collapsed .app-main {
-  margin-left: 3.75rem;
+  margin: 0 auto 0 3.75rem;
   max-width: 1180px;
 }
 
