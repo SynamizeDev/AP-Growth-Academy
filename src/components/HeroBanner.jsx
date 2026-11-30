@@ -1,12 +1,4 @@
-import {
-  ArrowRight,
-  TrendingUp,
-  Target,
-  Building2,
-  Brain,
-  CheckCircle2,
-  Sparkles,
-} from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 function InstagramIcon() {
   return (
@@ -91,73 +83,17 @@ export default function HeroBanner() {
           </div>
         </div>
 
-        {/* Right Side: Clean Academy Curriculum Showcase (No AI imagery) */}
+        {/* Right Side: Animated Purple Glass Artwork */}
         <div className="hero-banner__showcase">
-          <div className="hero-curriculum-card">
-            <div className="hero-curriculum-card__header">
-              <div className="hero-curriculum-card__title-wrap">
-                <span className="hero-curriculum-card__tag">CORE CURRICULUM</span>
-                <h2 className="hero-curriculum-card__title">4 Practical Tracks</h2>
-              </div>
-              <span className="hero-curriculum-card__count">Action-Driven</span>
-            </div>
-
-            <div className="hero-curriculum-card__list">
-              <a href="#financial-markets" className="hero-track-item">
-                <div className="hero-track-item__icon hero-track-item__icon--markets">
-                  <TrendingUp aria-hidden="true" />
-                </div>
-                <div className="hero-track-item__content">
-                  <span className="hero-track-item__name">Financial Markets</span>
-                  <span className="hero-track-item__desc">Price action, market structure & risk</span>
-                </div>
-                <span className="hero-track-item__badge">Trading</span>
-              </a>
-
-              <a href="#sales-mastery" className="hero-track-item">
-                <div className="hero-track-item__icon hero-track-item__icon--sales">
-                  <Target aria-hidden="true" />
-                </div>
-                <div className="hero-track-item__content">
-                  <span className="hero-track-item__name">Sales Mastery</span>
-                  <span className="hero-track-item__desc">High-ticket closing & client acquisition</span>
-                </div>
-                <span className="hero-track-item__badge">Sales</span>
-              </a>
-
-              <a href="#business-building" className="hero-track-item">
-                <div className="hero-track-item__icon hero-track-item__icon--business">
-                  <Building2 aria-hidden="true" />
-                </div>
-                <div className="hero-track-item__content">
-                  <span className="hero-track-item__name">Business Building</span>
-                  <span className="hero-track-item__desc">Execution systems & scalable revenue</span>
-                </div>
-                <span className="hero-track-item__badge">Business</span>
-              </a>
-
-              <a href="#mindset-mastery" className="hero-track-item">
-                <div className="hero-track-item__icon hero-track-item__icon--mindset">
-                  <Brain aria-hidden="true" />
-                </div>
-                <div className="hero-track-item__content">
-                  <span className="hero-track-item__name">Mindset Mastery</span>
-                  <span className="hero-track-item__desc">Discipline, clarity & high performance</span>
-                </div>
-                <span className="hero-track-item__badge">Mindset</span>
-              </a>
-            </div>
-
-            <div className="hero-curriculum-card__footer">
-              <div className="hero-curriculum-card__stat">
-                <CheckCircle2 className="hero-curriculum-card__stat-icon" aria-hidden="true" />
-                <span>Real-World Frameworks</span>
-              </div>
-              <div className="hero-curriculum-card__stat">
-                <Sparkles className="hero-curriculum-card__stat-icon" aria-hidden="true" />
-                <span>Zero Fluff Mentorship</span>
-              </div>
-            </div>
+          <div className="hero-glass-art-wrap">
+            <img
+              src="/purple-glass-animated.svg"
+              alt="AP Growth Academy Artwork"
+              className="hero-glass-art-img"
+              width="480"
+              height="480"
+              loading="eager"
+            />
           </div>
         </div>
       </div>

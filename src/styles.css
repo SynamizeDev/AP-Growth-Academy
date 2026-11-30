@@ -836,15 +836,36 @@ button {
   height: 1.05rem;
 }
 
-/* Right Side: Clean Academy Curriculum Showcase Card */
+/* Right Side: Animated Purple Glass Artwork */
 .hero-banner__showcase {
   position: relative;
   z-index: 10;
-  flex: 1 1 45%;
-  max-width: 45%;
-  padding: 1.75rem clamp(1.25rem, 2.5vw, 2.5rem) 1.75rem 0;
+  flex: 1 1 48%;
+  max-width: 48%;
+  padding: 1rem clamp(1rem, 2vw, 2.5rem) 1rem 0;
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-glass-art-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 45px rgba(188, 47, 255, 0.35));
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-glass-art-img {
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  display: block;
 }
 
 .hero-curriculum-card {
@@ -2003,7 +2024,12 @@ button {
   .hero-banner__showcase {
     max-width: 100%;
     padding: 0 1.25rem;
-    justify-content: stretch;
+    justify-content: center;
+  }
+
+  .hero-glass-art-wrap {
+    max-width: 360px;
+    margin: 1.5rem auto 0;
   }
 
   .hero-curriculum-card {
@@ -2084,6 +2110,11 @@ button {
   .hero-banner__showcase {
     max-width: 100%;
     padding: 0 0.5rem;
+    justify-content: center;
+  }
+
+  .hero-glass-art-wrap {
+    max-width: 260px;
   }
 
   .hero-curriculum-card {
