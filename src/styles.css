@@ -325,8 +325,8 @@ button {
   width: 16.5rem;
   overflow-x: hidden;
   overflow-y: auto;
-  background: #101010;
-  border-right: 1px solid #222222;
+  background: #121418;
+  border-right: 1px solid #292d35;
   scrollbar-width: thin;
   scrollbar-color: #bc2fff transparent;
   transition: transform 240ms ease;
