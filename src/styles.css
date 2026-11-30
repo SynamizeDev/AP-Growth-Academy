@@ -316,8 +316,11 @@ button {
 .app-main {
   min-height: calc(100dvh - 4rem);
   margin-left: 16.5rem;
+  margin-right: 0;
   padding-top: 4rem;
-  transition: margin-left 240ms ease;
+  padding-left: 0;
+  max-width: none;
+  transition: margin-left 240ms ease, margin-right 240ms ease, max-width 240ms ease, padding-left 240ms ease;
 }
 
 /* Sidebar */
@@ -538,15 +541,18 @@ button {
 }
 
 .sidebar-collapsed .app-main {
-  margin: 0 auto;
-  padding-left: 3.75rem;
-  max-width: calc(1180px + 3.75rem);
+  margin-left: 3.75rem;
+  margin-right: auto;
+  padding-left: 0;
+  max-width: 1180px;
 }
 
 .sidebar-collapsed .app-header__inner {
-  margin: 0 auto;
+  margin-left: auto;
+  margin-right: auto;
   padding-left: 3.75rem;
   max-width: calc(1180px + 3.75rem);
+  transition: max-width 240ms ease, padding-left 240ms ease;
 }
 
 .sidebar-collapsed .app-header__menu {
