@@ -5,7 +5,6 @@ import {
   Play,
   X,
   ExternalLink,
-  Sparkles,
 } from 'lucide-react'
 import Button from './ui/Button.jsx'
 import {
@@ -22,16 +21,8 @@ function YouTubeLogo() {
   )
 }
 
-export default function YouTubeCarousel() {
+function VideoSlideSection({ category, videos, showSubscribe, onSelectVideo }) {
   const trackRef = useRef(null)
-  const [selectedCategory, setSelectedCategory] = useState('all')
-  const [activeVideo, setActiveVideo] = useState(null)
-  const [isPaused, setIsPaused] = useState(false)
-
-  const filteredVideos =
-    selectedCategory === 'all'
-      ? YOUTUBE_VIDEOS
-      : YOUTUBE_VIDEOS.filter((v) => v.category === selectedCategory)
 
   const scroll = useCallback((direction = 1) => {
     const track = trackRef.current
@@ -54,83 +45,36 @@ export default function YouTubeCarousel() {
     }
   }, [])
 
-  // Auto scroll when not paused and not viewing modal
-  useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (isPaused || activeVideo || reduceMotion) return undefined
-
-    const timer = window.setInterval(() => scroll(1), 5000)
-    return () => window.clearInterval(timer)
-  }, [scroll, isPaused, activeVideo])
-
-  // Reset scroll when category changes
-  useEffect(() => {
-    if (trackRef.current) {
-      trackRef.current.scrollTo({ left: 0, behavior: 'smooth' })
-    }
-  }, [selectedCategory])
-
-  // Close modal on Escape key
-  useEffect(() => {
-    if (!activeVideo) return undefined
-
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setActiveVideo(null)
-    }
-
-    window.addEventListener('keydown', handleKeyDown)
-    document.body.style.overflow = 'hidden'
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = ''
-    }
-  }, [activeVideo])
-
   return (
-    <section className="yt-carousel" aria-label="Free YouTube Video Lessons and Playlists">
-      {/* Header with Category Filter Tabs, Channel CTA, and Nav Arrows */}
+    <div className="yt-section" aria-label={category.label}>
       <div className="yt-carousel__header">
-        {/* Category Filter Pills */}
-        <div className="yt-category-tabs" role="tablist" aria-label="Video categories">
-          {YOUTUBE_CATEGORIES.map((cat) => {
-            const isActive = selectedCategory === cat.id
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`yt-category-tab ${isActive ? 'is-active' : ''}`}
-                onClick={() => setSelectedCategory(cat.id)}
-              >
-                {cat.id === 'all' && <Sparkles className="w-3.5 h-3.5 mr-1.5 opacity-75" aria-hidden="true" />}
-                {cat.label}
-              </button>
-            )
-          })}
+        <div className="yt-section__title-wrap">
+          <h2 className="yt-section__title">{category.label}</h2>
+          <span className="yt-section__count">{videos.length} videos</span>
         </div>
 
         <div className="yt-carousel__actions">
-          <a
-            href={YOUTUBE_CHANNEL.subscribeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="yt-subscribe-btn"
-            title="Subscribe on YouTube"
-          >
-            <YouTubeLogo />
-            <span>Subscribe</span>
-            <ExternalLink className="w-3 h-3 text-[#ff0000]" aria-hidden="true" />
-          </a>
+          {showSubscribe && (
+            <a
+              href={YOUTUBE_CHANNEL.subscribeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="yt-subscribe-btn"
+              title="Subscribe on YouTube"
+            >
+              <YouTubeLogo />
+              <span>Subscribe</span>
+              <ExternalLink className="w-3 h-3 text-[#ff0000]" aria-hidden="true" />
+            </a>
+          )}
 
-          <div className="yt-carousel__controls" aria-label="YouTube carousel navigation">
+          <div className="yt-carousel__controls" aria-label={`${category.label} navigation`}>
             <Button
               variant="light"
               size="square"
               iconOnly
               onClick={() => scroll(-1)}
-              aria-label="Previous videos"
+              aria-label={`Previous ${category.label} videos`}
             >
               <ChevronLeft aria-hidden="true" />
             </Button>
@@ -139,7 +83,7 @@ export default function YouTubeCarousel() {
               size="square"
               iconOnly
               onClick={() => scroll(1)}
-              aria-label="Next videos"
+              aria-label={`Next ${category.label} videos`}
             >
               <ChevronRight aria-hidden="true" />
             </Button>
@@ -147,28 +91,18 @@ export default function YouTubeCarousel() {
         </div>
       </div>
 
-      {/* Scrollable Video Tiles Track */}
-      <div
-        ref={trackRef}
-        className="yt-carousel__track"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-        onFocusCapture={() => setIsPaused(true)}
-        onBlurCapture={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setIsPaused(false)
-        }}
-      >
-        {filteredVideos.map((video) => (
+      <div ref={trackRef} className="yt-carousel__track">
+        {videos.map((video) => (
           <article
             key={video.id}
             className="yt-video-card"
-            onClick={() => setActiveVideo(video)}
+            onClick={() => onSelectVideo(video)}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault()
-                setActiveVideo(video)
+                onSelectVideo(video)
               }
             }}
             aria-label={`Watch video: ${video.title}`}
@@ -192,7 +126,7 @@ export default function YouTubeCarousel() {
                 {video.categoryLabel}
               </span>
 
-              {/* Badge: Series / Duration */}
+              {/* Badge: Series / Episode */}
               <span className="yt-video-card__duration-badge">
                 {video.badge}
               </span>
@@ -205,7 +139,7 @@ export default function YouTubeCarousel() {
               </div>
             </div>
 
-            {/* Video Meta & Details */}
+            {/* Video Title & Summary */}
             <div className="yt-video-card__body">
               <h3 className="yt-video-card__title" title={video.title}>
                 {video.title}
@@ -213,19 +147,51 @@ export default function YouTubeCarousel() {
               <p className="yt-video-card__desc">
                 {video.description}
               </p>
-
-              <div className="yt-video-card__footer">
-                <span className="yt-video-card__cta">
-                  <Play className="w-3.5 h-3.5 fill-current text-[#bc2fff]" aria-hidden="true" />
-                  <span>Watch Free</span>
-                </span>
-                <span className="yt-video-card__channel-handle">
-                  {YOUTUBE_CHANNEL.handle}
-                </span>
-              </div>
             </div>
           </article>
         ))}
+      </div>
+    </div>
+  )
+}
+
+export default function YouTubeCarousel() {
+  const [activeVideo, setActiveVideo] = useState(null)
+
+  // Close modal on Escape key
+  useEffect(() => {
+    if (!activeVideo) return undefined
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveVideo(null)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = ''
+    }
+  }, [activeVideo])
+
+  return (
+    <section className="yt-carousel" aria-label="Free YouTube Video Lessons and Playlists">
+      <div className="yt-sections-stack">
+        {YOUTUBE_CATEGORIES.map((category, index) => {
+          const categoryVideos = YOUTUBE_VIDEOS.filter((v) => v.category === category.id)
+          if (categoryVideos.length === 0) return null
+
+          return (
+            <VideoSlideSection
+              key={category.id}
+              category={category}
+              videos={categoryVideos}
+              showSubscribe={index === 0}
+              onSelectVideo={setActiveVideo}
+            />
+          )
+        })}
       </div>
 
       {/* In-App YouTube Lightbox Modal */}
